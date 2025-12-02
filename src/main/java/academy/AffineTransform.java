@@ -16,7 +16,7 @@ public class AffineTransform {
         this.e = e;
         this.f = f;
     }
-    public double[] apply(int x, int y){
+    public double[] apply(double x, double y){
         double newX = a*x + b*x +c;
         double newY = d*y + e*y + f;
         return new double[]{newX, newY};
