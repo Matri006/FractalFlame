@@ -1,6 +1,9 @@
 package academy.variations;
 
-public class HorseshoeVariation implements VariationFunction{
+public class HorseshoeVariation extends VariationFunction {
+    public HorseshoeVariation(double weight) {
+        super("horseshoe", weight);
+    }
 
     @Override
     public double[] apply(double x, double y){

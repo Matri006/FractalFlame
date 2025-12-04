@@ -1,6 +1,10 @@
 package academy.variations;
 
-public class HeartVariation implements VariationFunction{
+public class HeartVariation extends VariationFunction {
+
+    public HeartVariation(double weight) {
+        super("heart", weight);
+    }
 
     @Override
     public double[] apply(double x, double y){

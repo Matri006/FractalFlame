@@ -1,6 +1,9 @@
 package academy.variations;
 
-public class SphericalVariation implements VariationFunction{
+public class SphericalVariation extends VariationFunction {
+    public SphericalVariation(double weight) {
+        super("spherical", weight);
+    }
 
     @Override
     public double[] apply(double x, double y){

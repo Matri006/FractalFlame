@@ -1,6 +1,10 @@
 package academy.variations;
 
-public class SwirlVariation implements VariationFunction{
+public class SwirlVariation extends VariationFunction {
+    public SwirlVariation(double weight) {
+        super("swirl", weight);
+    }
+
     @Override
     public double[] apply(double x, double y){
         double r = Math.pow(x, 2) + Math.pow(y, 2);
