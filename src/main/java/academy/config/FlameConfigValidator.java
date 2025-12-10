@@ -1,4 +1,4 @@
-package academy;
+package academy.config;
 
 import academy.variations.VariationFunction;
 import java.nio.file.Files;

@@ -1,5 +1,7 @@
-package academy;
+package academy.parse;
 
+import academy.config.FlameConfig;
+import academy.config.AffineTransform;
 import academy.variations.HeartVariation;
 import academy.variations.HorseshoeVariation;
 import academy.variations.LinearVariation;
@@ -13,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JsonParser {
+public class JsonParser {//todo
     public static FlameConfig parse(String filename) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(new File(filename));
@@ -38,6 +40,7 @@ public class JsonParser {
                     break;
                 case ("heart"):
                     func = new HeartVariation(weight);
+                    break;
                 case ("linear"):
                     func = new LinearVariation(weight);
                     break;
@@ -51,9 +54,9 @@ public class JsonParser {
         }
         JsonNode transNode= root.get("affine_params");
         List<AffineTransform> transforms = List.of(new AffineTransform(transNode.get("a").asDouble(), transNode.get("b").asDouble(), transNode.get("c").asDouble(), transNode.get("d").asDouble(), transNode.get("e").asDouble(), transNode.get("f").asDouble()));
-        boolean gammaCorrection = root.get("gammaCorrection").asBoolean();
-        double gamma = root.get("Gamma").asDouble();
-        int symmetryLevel = root.get("symmetryLevel").asInt();
+        boolean gammaCorrection = root.get("gamma_correction").asBoolean();
+        double gamma = root.get("gamma").asDouble();
+        int symmetryLevel = root.get("symmetry_level").asInt();
         return new FlameConfig(width, height, seed, iterationCoun,
             outputPath, threads, transforms, functions, gammaCorrection, gamma, symmetryLevel);
     }

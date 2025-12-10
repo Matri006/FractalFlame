@@ -1,4 +1,4 @@
-package academy;
+package academy.config;
 
 public class AffineTransform {
     private final double a;

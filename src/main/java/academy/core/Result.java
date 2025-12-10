@@ -1,4 +1,4 @@
-package academy;
+package academy.core;
 
 public class Result {
     private final double[][] brightness;

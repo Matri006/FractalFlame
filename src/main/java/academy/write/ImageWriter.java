@@ -1,4 +1,4 @@
-package academy;
+package academy.write;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

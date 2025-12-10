@@ -1,7 +1,7 @@
-package academy;
+package academy.core;
 
+import academy.config.AffineTransform;
 import academy.variations.VariationFunction;
-import java.awt.Color;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.Callable;

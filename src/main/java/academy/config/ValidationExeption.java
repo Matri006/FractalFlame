@@ -1,4 +1,4 @@
-package academy;
+package academy.config;
 
 import java.util.List;
 

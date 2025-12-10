@@ -1,5 +1,6 @@
-package academy;
+package academy.core;
 
+import academy.config.FlameConfig;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
