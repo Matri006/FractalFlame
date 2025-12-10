@@ -3,6 +3,7 @@ package academy.parse;
 
 import academy.config.FlameConfig;
 import academy.config.AffineTransform;
+import academy.config.Size;
 import academy.variations.HeartVariation;
 import academy.variations.HorseshoeVariation;
 import academy.variations.LinearVariation;
@@ -44,7 +45,7 @@ public class CLIParser implements Runnable{
     }
 
     public FlameConfig parse(){
-        return new FlameConfig(this.width, this.height, this.seed, this.iterationCount, this.outputPath, this.threads, parseAffineParams(), parseFunctions(), true, 1, 1);
+        return new FlameConfig(new Size(this.width, this.height), this.seed, this.iterationCount, this.outputPath, this.threads, parseAffineParams(), parseFunctions(), true, 1, 1);
     }
 
     private List<AffineTransform> parseAffineParams(){

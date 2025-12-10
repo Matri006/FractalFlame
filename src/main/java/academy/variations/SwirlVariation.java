@@ -1,7 +1,11 @@
 package academy.variations;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class SwirlVariation extends VariationFunction {
-    public SwirlVariation(double weight) {
+    @JsonCreator
+    public SwirlVariation(@JsonProperty("weight") double weight) {
         super("swirl", weight);
     }
 

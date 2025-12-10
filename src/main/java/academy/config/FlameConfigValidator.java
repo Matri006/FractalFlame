@@ -24,17 +24,17 @@ public class FlameConfigValidator {
         }
     }
     public static void validateSize(FlameConfig config, List<String> errors){
-        if (config.width() <= 0) {
-            errors.add("Ширина должна быть положительным числом: " + config.width());
+        if (config.size().width() <= 0) {
+            errors.add("Ширина должна быть положительным числом: " + config.size().width());
         }
-        if (config.height() <= 0) {
-            errors.add("Высота должна быть положительным числом: " + config.height());
+        if (config.size().height() <= 0) {
+            errors.add("Высота должна быть положительным числом: " + config.size().height());
         }
-        if (config.width() > 10000) {
-            errors.add("Слишком большая ширина: " + config.width());
+        if (config.size().width() > 10000) {
+            errors.add("Слишком большая ширина: " + config.size().width());
         }
-        if (config.height() > 10000) {
-            errors.add("Слишком большая высота: " + config.height());
+        if (config.size().height() > 10000) {
+            errors.add("Слишком большая высота: " + config.size().height());
         }
     }
     public static void validateIterations(FlameConfig config, List<String> errors){

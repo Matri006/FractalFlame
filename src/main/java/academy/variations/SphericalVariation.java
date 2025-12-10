@@ -1,7 +1,11 @@
 package academy.variations;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class SphericalVariation extends VariationFunction {
-    public SphericalVariation(double weight) {
+    @JsonCreator
+    public SphericalVariation(@JsonProperty("weight") double weight) {
         super("spherical", weight);
     }
 

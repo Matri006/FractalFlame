@@ -1,7 +1,11 @@
 package academy.variations;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class HorseshoeVariation extends VariationFunction {
-    public HorseshoeVariation(double weight) {
+    @JsonCreator
+    public HorseshoeVariation(@JsonProperty("weight") double weight) {
         super("horseshoe", weight);
     }
 

@@ -1,5 +1,8 @@
 package academy.config;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class AffineTransform {
     private final double a;
     private final double b;
@@ -8,7 +11,13 @@ public class AffineTransform {
     private final double e;
     private final double f;
 
-    public AffineTransform(double a, double b, double c, double d, double e, double f) {
+    @JsonCreator
+    public AffineTransform(@JsonProperty("a") double a,
+                           @JsonProperty("b") double b,
+                           @JsonProperty("c") double c,
+                           @JsonProperty("d") double d,
+                           @JsonProperty("e") double e,
+                           @JsonProperty("f") double f) {
         this.a = a;
         this.b = b;
         this.c = c;

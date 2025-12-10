@@ -1,8 +1,11 @@
 package academy.variations;
 
-public class HeartVariation extends VariationFunction {
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-    public HeartVariation(double weight) {
+public class HeartVariation extends VariationFunction {
+    @JsonCreator
+    public HeartVariation(@JsonProperty("weiight") double weight) {
         super("heart", weight);
     }
 

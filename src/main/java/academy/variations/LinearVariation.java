@@ -1,7 +1,11 @@
 package academy.variations;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class LinearVariation extends VariationFunction {
-    public LinearVariation(double weight) {
+    @JsonCreator
+    public LinearVariation(@JsonProperty("weight") double weight) {
         super("linear", weight);
     }
 

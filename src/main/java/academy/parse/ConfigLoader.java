@@ -2,6 +2,7 @@ package academy.parse;
 
 import academy.config.FlameConfig;
 import academy.config.AffineTransform;
+import academy.config.Size;
 import academy.variations.HorseshoeVariation;
 import academy.variations.LinearVariation;
 import academy.variations.SwirlVariation;
@@ -22,8 +23,7 @@ public class ConfigLoader {
     );
     public static FlameConfig getDefaultConfig(){
         return new FlameConfig(
-            1024,
-            1024,
+            new Size(1024, 1024),
             2.12345,
             500_000,
             "output.png",

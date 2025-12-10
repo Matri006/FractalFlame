@@ -21,8 +21,8 @@ public class FlameRenderer {
     }
 
     private BufferedImage MultiThreadRender(){
-        int width = config.width();
-        int height = config.height();
+        int width = config.size().width();
+        int height = config.size().width();
         int threads = config.threads();
         int iterations = config.iterationCount();
         int symmetry = Math.max(1, config.symmetryLevel());
