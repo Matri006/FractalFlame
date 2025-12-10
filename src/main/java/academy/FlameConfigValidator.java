@@ -1,0 +1,145 @@
+package academy;
+
+import academy.variations.VariationFunction;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+
+public class FlameConfigValidator {
+    public static void validate(FlameConfig config){
+        List<String> errors = new ArrayList<>();
+        validateSize(config, errors);
+        validateIterations(config, errors);
+        validateThreads(config, errors);
+        validateFunctions(config, errors);
+        validateTransforms(config, errors);
+        validateOutputPath(config, errors);
+        validateSeed(config, errors);
+        validateGamma(config, errors);
+        validateSymmetry(config, errors);
+        if (!errors.isEmpty()) {
+            throw new ValidationExeption("Неправильная конфигурация параметров: ", errors);
+        }
+    }
+    public static void validateSize(FlameConfig config, List<String> errors){
+        if (config.width() <= 0) {
+            errors.add("Ширина должна быть положительным числом: " + config.width());
+        }
+        if (config.height() <= 0) {
+            errors.add("Высота должна быть положительным числом: " + config.height());
+        }
+        if (config.width() > 10000) {
+            errors.add("Слишком большая ширина: " + config.width());
+        }
+        if (config.height() > 10000) {
+            errors.add("Слишком большая высота: " + config.height());
+        }
+    }
+    public static void validateIterations(FlameConfig config, List<String> errors){
+        if (config.iterationCount() < 100) {
+            errors.add("Слишком маленькое количество итераций: "
+                + config.iterationCount());
+        }
+        if (config.iterationCount() > 10_000_000) {
+            errors.add("Слишком большое количество итераций: "
+                + config.iterationCount());
+        }
+    }
+    public static void validateThreads(FlameConfig config, List<String> errors){
+        if (config.threads() <= 0) {
+            errors.add("Число потоков должно быть положительное: " + config.threads());
+        }
+        if (config.threads() > 8) {
+            errors.add("Максимально доступное количество потоков - 8: "
+                + config.threads());
+        }
+    }
+    public static void validateFunctions(FlameConfig config, List<String> errors){
+        if (config.functions() == null || config.functions().isEmpty()) {
+            errors.add("Вариации функций не заданы");
+            return;
+        }
+        double totalWeight = 0;
+        for (VariationFunction func : config.functions()) {
+            double weight = func.getWeight();
+            if (weight <= 0) {
+                errors.add("Вес должен быть положительным для функции: " + func.grtName());
+            }
+            if (weight > 1000) {
+                errors.add("Слишком большой вес функции: " + func.grtName());
+            }
+            totalWeight += weight;
+        }
+        if (totalWeight <= 0) {
+            errors.add("Общий вес всех функций должен быть положительным");
+        }
+        if (totalWeight < 0.001) {
+            errors.add("Общий вес всех функций слишком маленький");
+        }
+    }
+    public static void validateTransforms(FlameConfig config, List<String> errors){
+        if (config.transforms() == null || config.transforms().isEmpty()) {
+            errors.add("Афинные параметры должны быть заданы");
+        }
+    }
+    public static void validateOutputPath(FlameConfig config, List<String> errors){
+        if(config.outputPath()!= null || config.outputPath().trim().isEmpty()){
+            errors.add("Путь для выходного файла не может быть пустым");
+        }
+        try {
+            Path path = Paths.get(config.outputPath());
+            Path parent = path.getParent();
+            if (parent != null && !Files.exists(parent)) {
+                try {
+                    Files.createDirectories(parent);
+                } catch (Exception e) {
+                    errors.add("Невозможно создать директорию: " + parent);
+                }
+            }
+            String fileName = path.getFileName().toString();
+            if (!fileName.toLowerCase().endsWith(".png")) {
+                errors.add("Расширение должно быть .png: " + fileName);
+            }
+            if (fileName.length() > 255) {
+                errors.add("Имя выходного файла слишком большое");
+            }
+        } catch (Exception e) {
+            errors.add("Неправильный параметр outputPath '" + config.outputPath() + "': " + e.getMessage());
+        }
+    }
+    public static void validateSeed(FlameConfig config, List<String> errors){
+        if (Double.isNaN(config.seed())) {
+            errors.add("seed не может быть NaN");
+        }
+        if (Double.isInfinite(config.seed())) {
+            errors.add("Seed должен быть конечным числом");
+        }
+        if (Math.abs(config.seed()) > 1e100) {
+            errors.add("Seed слишком большое число");
+        }
+    }
+    public static void validateGamma(FlameConfig config, List<String> errors){
+        if (config.gammaCorrection()) {
+            if (config.gamma() <= 0) {
+                errors.add("Gamma значение должно быть положительным числом: "
+                    + config.gamma());
+            }
+            if (config.gamma() > 10) {
+                errors.add("Gamma значение слишком большое, максимальное значение - 10: " + config.gamma());
+            }
+            if (config.gamma() < 0.1) {
+                errors.add("Gamma значение слишком маленькое, минимальное значение - 0.1: " + config.gamma());
+            }
+        }
+    }
+    public static void validateSymmetry(FlameConfig config, List<String> errors){
+        if (config.symmetryLevel() < 1) {
+            errors.add("Symmetry level не может быть меньше 1: " + config.symmetryLevel());
+        }
+        if (config.symmetryLevel() > 24) {
+            errors.add("Symmetry level не может быть больше 24: " + config.symmetryLevel());
+        }
+    }
+}
