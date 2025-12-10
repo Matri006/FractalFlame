@@ -17,27 +17,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class CLIUtils{
-//    @Option(names = {"w", "width"}, description = "ширина итогового изображения")
-//    private int width;
-//    @Option(names = {"h", "height"}, description = "высота итогового изображения")
-//    private int height;
-//    @Option(names = {"seed"}, description = "начальное значение генератора")
-//    private double seed;
-//    @Option(names = {"i", "iteration-count"}, description = "количество итераций генерации")
-//    private int iterationCount;
-//    @Option(names = {"o", "output-path"}, description = "относительный путь до файла, в который нужно записать изображение в формате PNG")
-//    private String outputPath;
-//    @Option(names = {"t", "threads"}, description = "количество потоков")
-//    private int threads;
-//    @Option(names = {"ap", "affine-params"}, description = "конфигурация аффинных преобразований")
-//    private String affineParams;
-//    @Option(names = {"f", "functions"}, description = "трока, конфигурация применяемых методов трансформации")
-//    private String functions;
-//    @Option(names = {"c", "config"}, description = " строка, относительный путь до файла конфигурации (необязательный)")
-//    private String config;
-
-
-
     public static List<AffineTransform> parseAffineParams(String affineParams){
         Pattern pattern = Pattern.compile("\\d+");
         Matcher matcher = pattern.matcher(affineParams);
