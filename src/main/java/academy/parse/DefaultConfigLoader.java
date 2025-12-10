@@ -9,7 +9,6 @@ import academy.variations.LinearVariation;
 import academy.variations.SphericalVariation;
 import academy.variations.SwirlVariation;
 import academy.variations.VariationFunction;
-import java.io.IOException;
 import java.util.List;
 
 public class DefaultConfigLoader {

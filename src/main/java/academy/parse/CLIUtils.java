@@ -35,32 +35,23 @@ public class CLIUtils{
 
     public static List<VariationFunction> parseFunctions(String functions){
         List<VariationFunction> functionsList = new ArrayList<>();
-        Pattern pattern = Pattern.compile("<([^>]+)>:<([^>]+)>");
-        Matcher matcher = pattern.matcher(functions);
-        while (matcher.find()) {
-            String name = matcher.group(1);
-            double weigth = Double.parseDouble(matcher.group(2));
-            VariationFunction func = null;
-            switch (name){
-                case("linear"):
-                    func = new LinearVariation(weigth);
-                    break;
-                case("heart"):
-                    func = new HeartVariation(weigth);
-                    break;
-                case("swirl"):
-                    func = new SwirlVariation(weigth);
-                    break;
-                case("horseshoe"):
-                    func = new HorseshoeVariation(weigth);
-                    break;
-                case("spherical"):
-                    func = new SphericalVariation(weigth);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Неизвестное название функции: " + name);
-
+        String[] functionPairs = functions.split(",");
+        for (String pair : functionPairs) {
+            String[] parts = pair.trim().split(":");
+            if (parts.length != 2) {
+                throw new IllegalArgumentException("Неверный формат функции: " + pair +
+                    ". Ожидается формат: name:weight");
             }
+            String name = parts[0].trim();
+            double weigth = Double.parseDouble(parts[1].trim());
+            VariationFunction func = switch (name.toLowerCase()){
+                case "linear" -> new LinearVariation(weigth);
+                case "heart" -> new HeartVariation(weigth);
+                case "swirl" -> new SwirlVariation(weigth);
+                case "horseshoe" -> new HorseshoeVariation(weigth);
+                case "spherical" -> new SphericalVariation(weigth);
+                default -> throw new IllegalArgumentException("Неизвестное название функции: " + name);
+            };
             functionsList.add(func);
         }
         return functionsList;

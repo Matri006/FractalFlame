@@ -1,5 +1,6 @@
 package academy;
 
+import academy.config.AffineTransform;
 import academy.config.FlameConfig;
 import academy.config.FlameConfigValidator;
 import academy.config.Size;
@@ -7,6 +8,7 @@ import academy.core.FlameRenderer;
 import academy.parse.CLIUtils;
 import academy.parse.DefaultConfigLoader;
 import academy.parse.JsonParser;
+import academy.variations.VariationFunction;
 import academy.write.ImageWriter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
@@ -25,29 +27,29 @@ public class Application implements Runnable {
     private static final ObjectReader YAML_READER =
             new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
 
-    @Option(names = {"w", "width"}, description = "ширина итогового изображения")
+    @Option(names = {"-w", "-width"}, description = "ширина итогового изображения", defaultValue = "1920")
     private int width;
-    @Option(names = {"h", "height"}, description = "высота итогового изображения")
+    @Option(names = {"-h", "--height"}, description = "высота итогового изображения", defaultValue = "1080")
     private int height;
-    @Option(names = {"seed"}, description = "начальное значение генератора")
+    @Option(names = {"--seed"}, description = "начальное значение генератора", defaultValue = "5.1234")
     private double seed;
-    @Option(names = {"i", "iteration-count"}, description = "количество итераций генерации")
+    @Option(names = {"-i", "--iteration-count"}, description = "количество итераций генерации", defaultValue = "2500")
     private int iterationCount;
-    @Option(names = {"o", "output-path"}, description = "относительный путь до файла, в который нужно записать изображение в формате PNG")
+    @Option(names = {"-o", "--output-path"}, description = "относительный путь до файла, в который нужно записать изображение в формате PNG", defaultValue = "result.png")
     private String outputPath;
-    @Option(names = {"t", "threads"}, description = "количество потоков")
+    @Option(names = {"-t", "--threads"}, description = "количество потоков", defaultValue = "1")
     private int threads;
-    @Option(names = {"ap", "affine-params"}, description = "конфигурация аффинных преобразований")
+    @Option(names = {"-ap", "--affine-params"}, description = "конфигурация аффинных преобразований", defaultValue = "1,0,0,0,1,0")
     private String affineParams;
-    @Option(names = {"f", "functions"}, description = "строка, конфигурация применяемых методов трансформации")
+    @Option(names = {"-f", "--functions"}, description = "строка, конфигурация применяемых методов трансформации", defaultValue = "linear:1.0")
     private String functions;
-    @Option(names = {"g", "gamma-correction"}, description = "")
+    @Option(names = {"-g", "--gamma-correction"}, description = "", defaultValue = "true")
     private boolean gammaCorrection;
-    @Option(names = {"gamma"}, description = "")
+    @Option(names = {"--gamma"}, description = "", defaultValue = "2.2")
     private double gamma;
-    @Option(names = {"s", "symmetry-level"}, description = "")
+    @Option(names = {"-s", "--symmetry-level"}, description = "", defaultValue = "1")
     private int symmetryLevel;
-    @Option(names = {"c", "config"}, description = " строка, относительный путь до файла конфигурации (необязательный)")
+    @Option(names = {"-c", "--config"}, description = " строка, относительный путь до файла конфигурации (необязательный)")
     private String config;
 
 
@@ -72,21 +74,25 @@ public class Application implements Runnable {
                 throw new RuntimeException("Ошибка чтения Json: " + config, e);
             }
         }
-        if (hasCLIParameters()) {
-            FlameConfig res = new FlameConfig(new Size(this.width, this.height), this.seed, this.iterationCount, this.outputPath, this.threads, CLIUtils.parseAffineParams(affineParams), CLIUtils.parseFunctions(functions), gammaCorrection, gamma, symmetryLevel);
-            FlameConfigValidator.validate(res);
-            return res;
-        }
-        return DefaultConfigLoader.getDefaultConfig();
+        FlameConfig res = new FlameConfig(new Size(this.width, this.height), this.seed, this.iterationCount, this.outputPath, this.threads, CLIUtils.parseAffineParams(affineParams), CLIUtils.parseFunctions(functions), gammaCorrection, gamma, symmetryLevel);
+        FlameConfigValidator.validate(res);
+        return res;
     }
     private boolean hasCLIParameters() {
-        return width != 0 ||
-            height != 0 ||
-            seed != 0 ||
-            iterationCount != 0 ||
-            outputPath != null ||
-            threads != 0 ||
-            affineParams != null ||
-            functions != null;
+        boolean hasParams =
+            width != 1920 ||
+                height != 1080 ||
+                seed != 5.1234 ||
+                iterationCount != 2500 ||
+                !"result.png".equals(outputPath) ||
+                threads != 1 ||
+                !"1,0,0,0,1,0".equals(affineParams) ||
+                !"linear:1.0".equals(functions) ||
+                gammaCorrection ||
+                gamma != 2.2 ||
+                symmetryLevel != 1 ||
+                config != null;
+        return hasParams;
     }
+
 }

@@ -85,7 +85,7 @@ public class FlameConfigValidator {
         }
     }
     public static void validateOutputPath(FlameConfig config, List<String> errors){
-        if(config.outputPath()!= null || config.outputPath().trim().isEmpty()){
+        if(config.outputPath()== null || config.outputPath().trim().isEmpty()){
             errors.add("Путь для выходного файла не может быть пустым");
         }
         try {
