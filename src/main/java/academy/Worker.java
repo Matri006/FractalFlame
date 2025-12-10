@@ -1,50 +1,72 @@
 package academy;
 
 import academy.variations.VariationFunction;
+import java.awt.Color;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.Callable;
 
-public class Worker implements Callable<double[][]> {
+public class Worker implements Callable<Result> {
     private final int iterations;
     private final int width;
     private final int height;
+    private final int symmetry;
     private final Random random;
     private final List<AffineTransform> transforms;
     private final List<VariationFunction> functions;
 
-    public Worker(int iterations, int width, int height, long seed, List<AffineTransform> transforms, List<VariationFunction> functions){
+    public Worker(int iterations, int width, int height, int symmetry, long seed, List<AffineTransform> transforms, List<VariationFunction> functions){
         this.iterations = iterations;
         this.width = width;
         this.height = height;
+        this.symmetry = symmetry;
         this.transforms = transforms;
         this.functions = functions;
         random = new Random(seed);
 
     }
     @Override
-    public double[][] call() throws Exception {
-        double buff[][] = new double[width][height];
-        double x = 0.0;
-        double y = 0.0;
+    public Result call() throws Exception {
+        double[][] bright = new double[width][height];
+        double[][] rSum = new double[width][height];
+        double[][] gSum = new double[width][height];
+        double[][] bSum = new double[width][height];
+        double x = 0.0, y = 0.0;
         int warmup = 20;
-        for(int i = 0; i < iterations; i++){
-            int tInd = random.nextInt(transforms.size());
-            int fInd = random.nextInt(functions.size());
-            AffineTransform t = transforms.get(tInd);
-            VariationFunction f = functions.get(fInd);
+        double totalWeight = functions.stream().mapToDouble(VariationFunction::getWeight).sum();
+        for (int i = 0; i < iterations; i++) {
+            AffineTransform t = transforms.get(random.nextInt(transforms.size()));
             double[] xy1 = t.apply(x, y);
-            double[] xy2 = f.apply(xy1[0], xy1[1]);
-            x = xy2[0];
-            y = xy2[1];
-            if(i > warmup){
-                int px = (int) ((x + 1.0) * width / 2);
-                int py = (int) ((y + 1.0) * height / 2);
-                if (px >= 0 && px < width && py >= 0 && py < height) {
-                    buff[px][py] += 1.0;
+            double newX = 0;
+            double newY = 0;
+            for (int fInd = 0; fInd < functions.size(); fInd++) {
+                VariationFunction f = functions.get(fInd);
+                double w = f.getWeight();
+                double[] xy2 = f.apply(xy1[0], xy1[1]);
+                newX += xy2[0] * w;
+                newY += xy2[1] * w;
+            }
+            x = newX / totalWeight;
+            y = newY / totalWeight;
+            if (i > warmup) {
+                for (int s = 0; s < symmetry; s++) {
+                    double angle = 2 * Math.PI * s / symmetry;
+                    double rx = x * Math.cos(angle) - y * Math.sin(angle);
+                    double ry = x * Math.sin(angle) + y * Math.cos(angle);
+                    double scale = 0.5;
+                    int px = (int) ((rx * scale + 0.5) * width);
+                    int py = (int) ((ry * scale + 0.5) * height);
+                    if (px >= 0 && px < width && py >= 0 && py < height) {
+                        bright[px][py] += 1.0;
+                        float hue = (float)((Math.atan2(y, x) / (2 * Math.PI)) + 0.5);
+                        int rgb = java.awt.Color.HSBtoRGB(hue, 1f, 1f);
+                        rSum[px][py] += (rgb >> 16) & 0xFF;
+                        gSum[px][py] += (rgb >> 8) & 0xFF;
+                        bSum[px][py] += rgb & 0xFF;
+                    }
                 }
             }
         }
-        return buff;
+        return new Result(bright, rSum, gSum, bSum);
     }
 }
