@@ -1,6 +1,8 @@
 package academy.config;
 
 import academy.variations.VariationFunction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -8,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FlameConfigValidator {
+    private static final Logger LOGGER = LoggerFactory.getLogger(FlameConfigValidator.class);
     public static void validate(FlameConfig config){
         List<String> errors = new ArrayList<>();
         validateSize(config, errors);
@@ -20,8 +23,11 @@ public class FlameConfigValidator {
         validateGamma(config, errors);
         validateSymmetry(config, errors);
         if (!errors.isEmpty()) {
+            LOGGER.error("Проверка FlameConfig завершилась неудачно. Количество ошибок={}", errors.size());
+            errors.forEach(err -> LOGGER.error("  {}", err));
             throw new ValidationExeption("Неправильная конфигурация параметров: ", errors);
         }
+        LOGGER.info("Проверка FlameConfig завершилась удачно");
     }
     public static void validateSize(FlameConfig config, List<String> errors){
         if (config.size().width() <= 0) {

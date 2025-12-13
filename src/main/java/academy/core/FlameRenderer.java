@@ -1,6 +1,9 @@
 package academy.core;
 
 import academy.config.FlameConfig;
+import academy.variations.VariationFunction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,13 +14,42 @@ import java.util.concurrent.Future;
 public class FlameRenderer {
 
     private final FlameConfig config;
+    private static final Logger LOGGER = LoggerFactory.getLogger(FlameRenderer.class);
 
     public FlameRenderer(FlameConfig config){
         this.config = config;
     }
 
     public BufferedImage render(){
-            return MultiThreadRender();
+        LOGGER.info(
+            """
+            FlameConfig:
+              size = {}x{}
+              iterations = {}
+              threads = {}
+              seed = {}
+              symmetry = {}
+              gammaCorrection = {}
+              gamma = {}
+              affineTransforms = {}
+              variations = {}
+              output = {}
+            """,
+            config.size().width(),
+            config.size().height(),
+            config.iterationCount(),
+            config.threads(),
+            config.seed(),
+            config.symmetryLevel(),
+            config.gammaCorrection(),
+            config.gamma(),
+            config.transforms().size(),
+            config.functions().stream()
+                .map(VariationFunction::grtName)
+                .toList(),
+            config.outputPath()
+        );
+        return MultiThreadRender();
     }
 
     private BufferedImage MultiThreadRender(){
@@ -39,14 +71,21 @@ public class FlameRenderer {
         double[][] rSum = new double[width][height];
         double[][] gSum = new double[width][height];
         double[][] bSum = new double[width][height];
+        int completed = 0;
+        int total = results.size();
         try{
             for(Future<Result> f: results){
                 Result b = f.get();
                 mergeBuffers(bright, rSum, gSum, bSum, b);
+                completed++;
+                int percent = completed * 100 / total;
+                LOGGER.info("Прогресс: {}% ({}/{})", percent, completed, total);
             }
         } catch (Exception e){
+            LOGGER.error("Рендеринг не удался из-за ошибки рабочего процесса", e);
             throw new RuntimeException("ошибка в потоках");
         }
+        LOGGER.info("Процесс выполнился успешно");
         return finalizeImage(bright, rSum, gSum, bSum);
     }
     private void mergeBuffers(double[][] bright, double[][] rSum, double[][] gSum, double[][] bSum, Result r) {
