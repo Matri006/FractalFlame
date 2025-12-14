@@ -8,7 +8,6 @@ import academy.variations.LinearVariation;
 import academy.variations.PolarVariation;
 import academy.variations.SinusiodalVariation;
 import org.junit.jupiter.api.Test;
-import org.openjdk.jmh.annotations.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
