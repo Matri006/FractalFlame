@@ -111,7 +111,12 @@ public class FlameConfigValidator {
                     errors.add("Невозможно создать директорию: " + parent);
                 }
             }
-            String fileName = path.getFileName().toString();
+            Path fileNamePath = path.getFileName();
+            if (fileNamePath == null) {
+                errors.add("Некорректное имя выходного файла: " + outputPath);
+                return;
+            }
+            String fileName = fileNamePath.toString();
             if (!fileName.toLowerCase().endsWith(".png")) {
                 errors.add("Расширение должно быть .png: " + fileName);
             }
