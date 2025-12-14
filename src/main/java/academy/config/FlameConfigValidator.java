@@ -101,7 +101,8 @@ public class FlameConfigValidator {
             errors.add("Путь для выходного файла не может быть пустым");
         }
         try {
-            Path path = Paths.get(config.outputPath());
+            assert config.outputPath() != null;
+            Path path = Path.of(config.outputPath());
             Path parent = path.getParent();
             if (parent != null && !Files.exists(parent)) {
                 try {

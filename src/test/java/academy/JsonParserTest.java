@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import academy.config.FlameConfig;
 import academy.parse.JsonParser;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -40,7 +42,7 @@ public class JsonParserTest {
             }
             """;
         File jsonFile = tempDir.resolve("config.json").toFile();
-        try (FileWriter writer = new FileWriter(jsonFile)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(jsonFile.toPath())) {
             writer.write(jsonContent);
         }
 

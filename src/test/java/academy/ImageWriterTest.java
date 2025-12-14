@@ -26,7 +26,7 @@ public class ImageWriterTest {
         assertDoesNotThrow(() -> ImageWriter.saveImage(image, filePath));
 
         // Assert
-        File outputFile = new File(filePath);
+        File outputFile = Path.of(filePath).toFile();
         assertTrue(outputFile.exists());
         assertTrue(outputFile.length() > 0);
     }
