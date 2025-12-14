@@ -24,7 +24,7 @@ public class FlameConfigValidator {
         validateSymmetry(config, errors);
         if (!errors.isEmpty()) {
             LOGGER.error("Проверка FlameConfig завершилась неудачно. Количество ошибок={}", errors.size());
-            errors.forEach(err -> LOGGER.error("  {}", err));
+            errors.forEach(err -> LOGGER.error("Ошибка:  {}", err));
             throw new ValidationExeption("Неправильная конфигурация параметров: ", errors);
         }
         LOGGER.info("Проверка FlameConfig завершилась удачно");
@@ -100,7 +100,10 @@ public class FlameConfigValidator {
             errors.add("Путь для выходного файла не может быть пустым");
         }
         try {
-            assert config.outputPath() != null;
+            if (config.outputPath() == null || config.outputPath().trim().isEmpty()) {
+                errors.add("Путь для выходного файла не может быть пустым");
+                return;
+            }
             Path path = Path.of(config.outputPath());
             Path parent = path.getParent();
             if (parent != null && !Files.exists(parent)) {

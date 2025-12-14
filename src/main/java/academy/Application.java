@@ -129,20 +129,4 @@ public class Application implements Runnable {
         FlameConfigValidator.validate(res);
         return res;
     }
-
-    private boolean hasCLIParameters() {
-        boolean hasParams = width != 1920
-                || height != 1080
-                || seed != 5.1234
-                || iterationCount != 2500
-                || !"result.png".equals(outputPath)
-                || threads != 1
-                || !"1,0,0,0,1,0".equals(affineParams)
-                || !"linear:1.0".equals(functions)
-                || gammaCorrection
-                || gamma != 2.2
-                || symmetryLevel != 1
-                || config != null;
-        return hasParams;
-    }
 }
