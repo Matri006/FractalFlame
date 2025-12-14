@@ -11,10 +11,10 @@ public class DiskVariation extends VariationFunction {
 
     @Override
     public double[] apply(double x, double y) {
-        double r = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
+        double r = Math.sqrt(x * x + y * y);
         double theta = Math.atan2(y, x);
-        double newX = (theta / Math.PI) * Math.sin(Math.PI * r);
-        double newY = (theta / Math.PI) * Math.cos(Math.PI * r);
+        double newX = theta / Math.PI * Math.sin(Math.PI * r);
+        double newY = theta / Math.PI * Math.cos(Math.PI * r);
         return new double[] {newX, newY};
     }
 }
