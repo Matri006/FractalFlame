@@ -10,7 +10,7 @@ public class LinearVariation extends VariationFunction {
     }
 
     @Override
-    public double[] apply(double x, double y){
-        return new double[]{x, y};
+    public double[] apply(double x, double y) {
+        return new double[] {x, y};
     }
 }

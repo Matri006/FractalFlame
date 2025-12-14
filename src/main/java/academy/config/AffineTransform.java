@@ -12,12 +12,13 @@ public class AffineTransform {
     private final double f;
 
     @JsonCreator
-    public AffineTransform(@JsonProperty("a") double a,
-                           @JsonProperty("b") double b,
-                           @JsonProperty("c") double c,
-                           @JsonProperty("d") double d,
-                           @JsonProperty("e") double e,
-                           @JsonProperty("f") double f) {
+    public AffineTransform(
+            @JsonProperty("a") double a,
+            @JsonProperty("b") double b,
+            @JsonProperty("c") double c,
+            @JsonProperty("d") double d,
+            @JsonProperty("e") double e,
+            @JsonProperty("f") double f) {
         this.a = a;
         this.b = b;
         this.c = c;
@@ -25,9 +26,10 @@ public class AffineTransform {
         this.e = e;
         this.f = f;
     }
-    public double[] apply(double x, double y){
+
+    public double[] apply(double x, double y) {
         double newX = a * x + b * y + c;
         double newY = d * x + e * y + f;
-        return new double[]{newX, newY};
+        return new double[] {newX, newY};
     }
 }

@@ -1,17 +1,18 @@
 package academy.config;
 
 import academy.variations.VariationFunction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FlameConfigValidator {
     private static final Logger LOGGER = LoggerFactory.getLogger(FlameConfigValidator.class);
-    public static void validate(FlameConfig config){
+
+    public static void validate(FlameConfig config) {
         List<String> errors = new ArrayList<>();
         validateSize(config, errors);
         validateIterations(config, errors);
@@ -29,12 +30,15 @@ public class FlameConfigValidator {
         }
         LOGGER.info("Проверка FlameConfig завершилась удачно");
     }
-    public static void validateSize(FlameConfig config, List<String> errors){
+
+    public static void validateSize(FlameConfig config, List<String> errors) {
         if (config.size().width() <= 0) {
-            errors.add("Ширина должна быть положительным числом: " + config.size().width());
+            errors.add(
+                    "Ширина должна быть положительным числом: " + config.size().width());
         }
         if (config.size().height() <= 0) {
-            errors.add("Высота должна быть положительным числом: " + config.size().height());
+            errors.add(
+                    "Высота должна быть положительным числом: " + config.size().height());
         }
         if (config.size().width() > 10000) {
             errors.add("Слишком большая ширина: " + config.size().width());
@@ -43,26 +47,26 @@ public class FlameConfigValidator {
             errors.add("Слишком большая высота: " + config.size().height());
         }
     }
-    public static void validateIterations(FlameConfig config, List<String> errors){
+
+    public static void validateIterations(FlameConfig config, List<String> errors) {
         if (config.iterationCount() < 100) {
-            errors.add("Слишком маленькое количество итераций: "
-                + config.iterationCount());
+            errors.add("Слишком маленькое количество итераций: " + config.iterationCount());
         }
         if (config.iterationCount() > 10_000_000) {
-            errors.add("Слишком большое количество итераций: "
-                + config.iterationCount());
+            errors.add("Слишком большое количество итераций: " + config.iterationCount());
         }
     }
-    public static void validateThreads(FlameConfig config, List<String> errors){
+
+    public static void validateThreads(FlameConfig config, List<String> errors) {
         if (config.threads() <= 0) {
             errors.add("Число потоков должно быть положительное: " + config.threads());
         }
         if (config.threads() > 8) {
-            errors.add("Максимально доступное количество потоков - 8: "
-                + config.threads());
+            errors.add("Максимально доступное количество потоков - 8: " + config.threads());
         }
     }
-    public static void validateFunctions(FlameConfig config, List<String> errors){
+
+    public static void validateFunctions(FlameConfig config, List<String> errors) {
         if (config.functions() == null || config.functions().isEmpty()) {
             errors.add("Вариации функций не заданы");
             return;
@@ -85,13 +89,15 @@ public class FlameConfigValidator {
             errors.add("Общий вес всех функций слишком маленький");
         }
     }
-    public static void validateTransforms(FlameConfig config, List<String> errors){
+
+    public static void validateTransforms(FlameConfig config, List<String> errors) {
         if (config.transforms() == null || config.transforms().isEmpty()) {
             errors.add("Афинные параметры должны быть заданы");
         }
     }
-    public static void validateOutputPath(FlameConfig config, List<String> errors){
-        if(config.outputPath()== null || config.outputPath().trim().isEmpty()){
+
+    public static void validateOutputPath(FlameConfig config, List<String> errors) {
+        if (config.outputPath() == null || config.outputPath().trim().isEmpty()) {
             errors.add("Путь для выходного файла не может быть пустым");
         }
         try {
@@ -115,7 +121,8 @@ public class FlameConfigValidator {
             errors.add("Неправильный параметр outputPath '" + config.outputPath() + "': " + e.getMessage());
         }
     }
-    public static void validateSeed(FlameConfig config, List<String> errors){
+
+    public static void validateSeed(FlameConfig config, List<String> errors) {
         if (Double.isNaN(config.seed())) {
             errors.add("seed не может быть NaN");
         }
@@ -126,11 +133,11 @@ public class FlameConfigValidator {
             errors.add("Seed слишком большое число");
         }
     }
-    public static void validateGamma(FlameConfig config, List<String> errors){
+
+    public static void validateGamma(FlameConfig config, List<String> errors) {
         if (config.gammaCorrection()) {
             if (config.gamma() <= 0) {
-                errors.add("Gamma значение должно быть положительным числом: "
-                    + config.gamma());
+                errors.add("Gamma значение должно быть положительным числом: " + config.gamma());
             }
             if (config.gamma() > 10) {
                 errors.add("Gamma значение слишком большое, максимальное значение - 10: " + config.gamma());
@@ -140,7 +147,8 @@ public class FlameConfigValidator {
             }
         }
     }
-    public static void validateSymmetry(FlameConfig config, List<String> errors){
+
+    public static void validateSymmetry(FlameConfig config, List<String> errors) {
         if (config.symmetryLevel() < 1) {
             errors.add("Symmetry level не может быть меньше 1: " + config.symmetryLevel());
         }

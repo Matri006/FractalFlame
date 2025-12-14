@@ -15,7 +15,14 @@ public class Worker implements Callable<Result> {
     private final List<AffineTransform> transforms;
     private final List<VariationFunction> functions;
 
-    public Worker(int iterations, int width, int height, int symmetry, long seed, List<AffineTransform> transforms, List<VariationFunction> functions){
+    public Worker(
+            int iterations,
+            int width,
+            int height,
+            int symmetry,
+            long seed,
+            List<AffineTransform> transforms,
+            List<VariationFunction> functions) {
         this.iterations = iterations;
         this.width = width;
         this.height = height;
@@ -23,8 +30,8 @@ public class Worker implements Callable<Result> {
         this.transforms = transforms;
         this.functions = functions;
         random = new Random(seed);
-
     }
+
     @Override
     public Result call() throws Exception {
         double[][] bright = new double[width][height];
@@ -33,7 +40,8 @@ public class Worker implements Callable<Result> {
         double[][] bSum = new double[width][height];
         double x = 0.0, y = 0.0;
         int warmup = 20;
-        double totalWeight = functions.stream().mapToDouble(VariationFunction::getWeight).sum();
+        double totalWeight =
+                functions.stream().mapToDouble(VariationFunction::getWeight).sum();
         for (int i = 0; i < iterations; i++) {
             AffineTransform t = transforms.get(random.nextInt(transforms.size()));
             double[] xy1 = t.apply(x, y);
@@ -58,7 +66,7 @@ public class Worker implements Callable<Result> {
                     int py = (int) ((ry * scale + 0.5) * height);
                     if (px >= 0 && px < width && py >= 0 && py < height) {
                         bright[px][py] += 1.0;
-                        float hue = (float)((Math.atan2(y, x) / (2 * Math.PI)) + 0.5);
+                        float hue = (float) ((Math.atan2(y, x) / (2 * Math.PI)) + 0.5);
                         int rgb = java.awt.Color.HSBtoRGB(hue, 1f, 1f);
                         rSum[px][py] += (rgb >> 16) & 0xFF;
                         gSum[px][py] += (rgb >> 8) & 0xFF;

@@ -3,9 +3,9 @@ package academy.variations;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class HandkerchiefVariation extends VariationFunction{
+public class HandkerchiefVariation extends VariationFunction {
     @JsonCreator
-    public HandkerchiefVariation(@JsonProperty("weight") double weight){
+    public HandkerchiefVariation(@JsonProperty("weight") double weight) {
         super("handkerchief", weight);
     }
 

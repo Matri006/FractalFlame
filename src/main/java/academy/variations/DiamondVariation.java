@@ -3,9 +3,9 @@ package academy.variations;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class DiamondVariation  extends VariationFunction{
+public class DiamondVariation extends VariationFunction {
     @JsonCreator
-    public DiamondVariation (@JsonProperty("weight") double weight){
+    public DiamondVariation(@JsonProperty("weight") double weight) {
         super("diamond", weight);
     }
 
@@ -15,6 +15,6 @@ public class DiamondVariation  extends VariationFunction{
         double theta = Math.atan2(y, x);
         double newX = Math.sin(theta) * Math.cos(r);
         double newY = Math.cos(theta) * Math.sin(r);
-        return new double[]{newX, newY};
+        return new double[] {newX, newY};
     }
 }

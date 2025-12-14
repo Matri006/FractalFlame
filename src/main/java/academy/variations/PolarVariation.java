@@ -3,9 +3,9 @@ package academy.variations;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class PolarVariation extends VariationFunction{
+public class PolarVariation extends VariationFunction {
     @JsonCreator
-    public PolarVariation(@JsonProperty("weight") double weight){
+    public PolarVariation(@JsonProperty("weight") double weight) {
         super("polar", weight);
     }
 
@@ -15,6 +15,6 @@ public class PolarVariation extends VariationFunction{
         double theta = Math.atan2(y, x);
         double newX = theta / Math.PI;
         double newY = r - 1;
-        return new double[]{newX, newY};
+        return new double[] {newX, newY};
     }
 }

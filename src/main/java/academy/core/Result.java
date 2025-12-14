@@ -6,12 +6,13 @@ public class Result {
     private final double[][] gSum;
     private final double[][] bSum;
 
-    public Result(double[][] brightness, double[][] rSum, double[][] gSum, double[][] bSum){
+    public Result(double[][] brightness, double[][] rSum, double[][] gSum, double[][] bSum) {
         this.brightness = brightness;
         this.rSum = rSum;
         this.gSum = gSum;
         this.bSum = bSum;
     }
+
     public double[][] getBrightness() {
         return brightness;
     }
@@ -27,6 +28,4 @@ public class Result {
     public double[][] getBsum() {
         return bSum;
     }
-
-
 }

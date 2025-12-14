@@ -1,15 +1,16 @@
 package academy;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import academy.config.FlameConfig;
 import academy.parse.JsonParser;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public class JsonParserTest {
     @TempDir
@@ -18,8 +19,9 @@ public class JsonParserTest {
     @Test
     @DisplayName("Парсинг валидного Json файла в объект конфигурации")
     void Test() throws IOException {
-        //Arrange
-        String jsonContent = """
+        // Arrange
+        String jsonContent =
+                """
             {
                 "size": {"width": 800, "height": 600},
                 "seed": 123.456,
@@ -42,10 +44,10 @@ public class JsonParserTest {
             writer.write(jsonContent);
         }
 
-        //Act
+        // Act
         FlameConfig config = JsonParser.parse(jsonFile.getPath());
 
-        //Assert
+        // Assert
         assertNotNull(config);
         assertEquals(800, config.size().width());
         assertEquals(600, config.size().height());

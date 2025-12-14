@@ -2,27 +2,27 @@ package academy.core;
 
 import academy.config.FlameConfig;
 import academy.variations.VariationFunction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FlameRenderer {
 
     private final FlameConfig config;
     private static final Logger LOGGER = LoggerFactory.getLogger(FlameRenderer.class);
 
-    public FlameRenderer(FlameConfig config){
+    public FlameRenderer(FlameConfig config) {
         this.config = config;
     }
 
-    public BufferedImage render(){
+    public BufferedImage render() {
         LOGGER.info(
-            """
+                """
             FlameConfig:
               size = {}x{}
               iterations = {}
@@ -35,24 +35,21 @@ public class FlameRenderer {
               variations = {}
               output = {}
             """,
-            config.size().width(),
-            config.size().height(),
-            config.iterationCount(),
-            config.threads(),
-            config.seed(),
-            config.symmetryLevel(),
-            config.gammaCorrection(),
-            config.gamma(),
-            config.transforms().size(),
-            config.functions().stream()
-                .map(VariationFunction::grtName)
-                .toList(),
-            config.outputPath()
-        );
+                config.size().width(),
+                config.size().height(),
+                config.iterationCount(),
+                config.threads(),
+                config.seed(),
+                config.symmetryLevel(),
+                config.gammaCorrection(),
+                config.gamma(),
+                config.transforms().size(),
+                config.functions().stream().map(VariationFunction::grtName).toList(),
+                config.outputPath());
         return MultiThreadRender();
     }
 
-    private BufferedImage MultiThreadRender(){
+    private BufferedImage MultiThreadRender() {
         int width = config.size().width();
         int height = config.size().width();
         int threads = config.threads();
@@ -61,7 +58,7 @@ public class FlameRenderer {
         ExecutorService pool = Executors.newFixedThreadPool(threads);
         List<Future<Result>> results = new ArrayList<>();
         int part = iterations / threads;
-        for(int t = 0; t < threads; t++){
+        for (int t = 0; t < threads; t++) {
             long seed = (long) (config.seed() + t * 1000);
             Worker worker = new Worker(part, width, height, symmetry, seed, config.transforms(), config.functions());
             results.add(pool.submit(worker));
@@ -73,21 +70,22 @@ public class FlameRenderer {
         double[][] bSum = new double[width][height];
         int completed = 0;
         int total = results.size();
-        try{
-            for(Future<Result> f: results){
+        try {
+            for (Future<Result> f : results) {
                 Result b = f.get();
                 mergeBuffers(bright, rSum, gSum, bSum, b);
                 completed++;
                 int percent = completed * 100 / total;
                 LOGGER.info("Прогресс: {}% ({}/{})", percent, completed, total);
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             LOGGER.error("Рендеринг не удался из-за ошибки рабочего процесса", e);
             throw new RuntimeException("ошибка в потоках");
         }
         LOGGER.info("Процесс выполнился успешно");
         return finalizeImage(bright, rSum, gSum, bSum);
     }
+
     private void mergeBuffers(double[][] bright, double[][] rSum, double[][] gSum, double[][] bSum, Result r) {
         for (int x = 0; x < bright.length; x++) {
             for (int y = 0; y < bright[0].length; y++) {
@@ -98,16 +96,15 @@ public class FlameRenderer {
             }
         }
     }
-    private BufferedImage finalizeImage(double[][] bright, double[][] rSum, double[][] gSum, double[][] bSum){
+
+    private BufferedImage finalizeImage(double[][] bright, double[][] rSum, double[][] gSum, double[][] bSum) {
         int width = bright.length;
         int height = bright[0].length;
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         double gamma = config.gamma();
         boolean useGamma = config.gammaCorrection();
         double max = 0;
-        for (double[] col : bright)
-            for (double v : col)
-                if (v > max) max = v;
+        for (double[] col : bright) for (double v : col) if (v > max) max = v;
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 double v = bright[x][y] / max;

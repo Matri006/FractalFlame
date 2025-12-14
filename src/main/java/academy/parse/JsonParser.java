@@ -9,7 +9,7 @@ import java.io.IOException;
 public class JsonParser {
     public static FlameConfig parse(String filename) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
-        FlameConfig res =  mapper.readValue(new File(filename), FlameConfig.class);
+        FlameConfig res = mapper.readValue(new File(filename), FlameConfig.class);
         FlameConfigValidator.validate(res);
         return res;
     }

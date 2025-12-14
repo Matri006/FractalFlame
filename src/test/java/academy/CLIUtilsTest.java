@@ -1,24 +1,25 @@
 package academy;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import academy.config.AffineTransform;
 import academy.parse.CLIUtils;
 import academy.variations.VariationFunction;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class CLIUtilsTest {
     @Test
     @DisplayName("Парсинг строки, содержащей афинные параметры")
-    void Test1(){
-        //Arrange
+    void Test1() {
+        // Arrange
         String params = "1,2,3,4,5,6";
 
-        //Act
+        // Act
         List<AffineTransform> transforms = CLIUtils.parseAffineParams(params);
 
-        //Assert
+        // Assert
         assertEquals(1, transforms.size());
         AffineTransform t = transforms.get(0);
         double[] result = t.apply(1, 1);
@@ -28,14 +29,14 @@ public class CLIUtilsTest {
 
     @Test
     @DisplayName("Парсинг строки с одной функцией")
-    void Test2(){
-        //Arrange
+    void Test2() {
+        // Arrange
         String functions = "linear:1.0";
 
-        //Act
+        // Act
         List<VariationFunction> funcs = CLIUtils.parseFunctions(functions);
 
-        //Assert
+        // Assert
         assertEquals(1, funcs.size());
         assertEquals("linear", funcs.get(0).grtName());
         assertEquals(1.0, funcs.get(0).getWeight(), 0.001);
@@ -43,14 +44,14 @@ public class CLIUtilsTest {
 
     @Test
     @DisplayName("Парсинг строки с несколькими функциями")
-    void Test3(){
-        //Arrange
+    void Test3() {
+        // Arrange
         String functions = "linear:1.0,swirl:0.5,spherical:0.3";
 
-        //Act
+        // Act
         List<VariationFunction> funcs = CLIUtils.parseFunctions(functions);
 
-        //Assert
+        // Assert
         assertEquals(3, funcs.size());
         assertEquals("linear", funcs.get(0).grtName());
         assertEquals("swirl", funcs.get(1).grtName());
@@ -59,12 +60,11 @@ public class CLIUtilsTest {
 
     @Test
     @DisplayName("Обработка неверного формата строки")
-    void Test4(){
-        //Arrange
+    void Test4() {
+        // Arrange
         String functions = "linear:1.0:extra";
 
-        //Act, Assert
-        assertThrows(IllegalArgumentException.class,
-            () -> CLIUtils.parseFunctions(functions));
+        // Act, Assert
+        assertThrows(IllegalArgumentException.class, () -> CLIUtils.parseFunctions(functions));
     }
 }
