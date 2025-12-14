@@ -17,6 +17,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
     @JsonSubTypes.Type(value = HeartVariation.class, name = "heart"),
     @JsonSubTypes.Type(value = DiamondVariation.class, name = "diamond"),
     @JsonSubTypes.Type(value = DiskVariation.class, name = "disk"),
+    @JsonSubTypes.Type(value = HorseshoeVariation.class, name = "horseshoe"),
     @JsonSubTypes.Type(value = HandkerchiefVariation.class, name = "handkerchief"),
     @JsonSubTypes.Type(value = HyperbolicVariation.class, name = "hyperbolic"),
     @JsonSubTypes.Type(value = PolarVariation.class, name = "polar"),

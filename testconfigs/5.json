@@ -1,0 +1,53 @@
+{
+    "size": {
+        "width": 1200,
+        "height": 1200
+    },
+    "iteration_count": 1800000,
+    "output_path": "5.png",
+    "threads": 8,
+    "seed": 33.444555,
+    "functions": [
+        {
+            "type": "diamond",
+            "weight": 0.5
+        },
+        {
+            "type": "handkerchief",
+            "weight": 0.3
+        },
+        {
+            "type": "hyperbolic",
+            "weight": 0.2
+        }
+    ],
+    "affine_params": [
+        {
+            "a": 0.9,
+            "b": -0.4,
+            "c": 0.0,
+            "d": 0.4,
+            "e": 0.9,
+            "f": 0.0
+        },
+        {
+            "a": 0.8,
+            "b": 0.6,
+            "c": -0.5,
+            "d": -0.6,
+            "e": 0.8,
+            "f": 0.5
+        },
+        {
+            "a": 0.7,
+            "b": -0.7,
+            "c": 0.6,
+            "d": 0.7,
+            "e": 0.7,
+            "f": -0.6
+        }
+    ],
+    "gamma_correction": true,
+    "gamma": 10.0,
+    "symmetry_level": 6
+}
