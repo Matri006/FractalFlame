@@ -6,7 +6,7 @@ import academy.config.AffineTransform;
 import academy.config.FlameConfig;
 import academy.config.FlameConfigValidator;
 import academy.config.Size;
-import academy.config.ValidationExeption;
+import academy.config.ValidationExсeption;
 import academy.variations.LinearVariation;
 import academy.variations.SphericalVariation;
 import java.util.List;
@@ -67,7 +67,7 @@ public class EdgeCaseTest {
                 3);
 
         // Act, Assert
-        assertThrows(ValidationExeption.class, () -> FlameConfigValidator.validate(config));
+        assertThrows(ValidationExсeption.class, () -> FlameConfigValidator.validate(config));
     }
 
     @Test

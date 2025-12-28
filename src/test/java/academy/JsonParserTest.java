@@ -33,7 +33,7 @@ public class JsonParserTest {
                     {"a": 1, "b": 0, "c": 0, "d": 0, "e": 1, "f": 0}
                 ],
                 "functions": [
-                    {"type": "linear", "weight": 1.0}
+                    {"name": "linear", "weight": 1.0}
                 ],
                 "gamma_correction": true,
                 "gamma": 2.2,

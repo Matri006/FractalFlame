@@ -21,7 +21,7 @@ public class VariationFunctionTest {
 
         // Assert
         assertArrayEquals(new double[] {2.0, 3.0}, res, 0.001);
-        assertEquals("linear", linear.grtName());
+        assertEquals("linear", linear.getName());
         assertEquals(1.0, linear.getWeight(), 0.001);
     }
 
@@ -36,7 +36,7 @@ public class VariationFunctionTest {
 
         // Assert
         assertArrayEquals(new double[] {0.0, 0.0}, res, 0.001);
-        assertEquals("swirl", swirl.grtName());
+        assertEquals("swirl", swirl.getName());
         assertEquals(0.7, swirl.getWeight(), 0.001);
     }
 

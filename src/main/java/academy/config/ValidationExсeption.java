@@ -2,15 +2,15 @@ package academy.config;
 
 import java.util.List;
 
-public class ValidationExeption extends RuntimeException {
+public class ValidationExсeption extends RuntimeException {
     private final List<String> errors;
 
-    public ValidationExeption(String message, List<String> errors) {
+    public ValidationExсeption(String message, List<String> errors) {
         super(message);
         this.errors = errors != null ? errors : List.of(message);
     }
 
-    public ValidationExeption(String message) {
+    public ValidationExсeption(String message) {
         this(message, null);
     }
 

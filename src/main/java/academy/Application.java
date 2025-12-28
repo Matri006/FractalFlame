@@ -3,6 +3,7 @@ package academy;
 import academy.config.FlameConfig;
 import academy.config.FlameConfigValidator;
 import academy.config.Size;
+import academy.config.ValidationExсeption;
 import academy.core.FlameRenderer;
 import academy.parse.CLIUtils;
 import academy.parse.JsonParser;
@@ -102,9 +103,18 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-        FlameConfig config = loadConfig();
-        BufferedImage image = new FlameRenderer(config).render();
-        ImageWriter.saveImage(image, config.outputPath());
+        try {
+            FlameConfig config = loadConfig();
+            BufferedImage image = new FlameRenderer(config).render();
+            ImageWriter.saveImage(image, config.outputPath());
+        } catch (ValidationExсeption e) {
+            LOGGER.info("Ошибки в конфигурации");
+            System.exit(1);
+
+        } catch (Exception e) {
+            LOGGER.error("Неожиданная ошибка:", e);
+            System.exit(2);
+        }
     }
 
     private FlameConfig loadConfig() {
@@ -112,7 +122,8 @@ public class Application implements Runnable {
             try {
                 return JsonParser.parse(config);
             } catch (IOException e) {
-                throw new RuntimeException("Ошибка чтения Json: " + config, e);
+                LOGGER.error("Ошибка чтения Json: {}", config, e);
+                throw new RuntimeException("Ошибка чтения конфигурации", e);
             }
         }
         FlameConfig res = new FlameConfig(

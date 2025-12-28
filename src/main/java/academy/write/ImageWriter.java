@@ -12,7 +12,7 @@ public class ImageWriter {
             File image = Path.of(path).toFile();
             ImageIO.write(buff, "png", image);
         } catch (IOException e) {
-            throw new RuntimeException(e); // todo
+            throw new RuntimeException("Ошибка записи в файл", e);
         }
     }
 }

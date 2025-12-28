@@ -6,7 +6,7 @@ import academy.config.AffineTransform;
 import academy.config.FlameConfig;
 import academy.config.FlameConfigValidator;
 import academy.config.Size;
-import academy.config.ValidationExeption;
+import academy.config.ValidationExсeption;
 import academy.variations.LinearVariation;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -50,8 +50,8 @@ public class FlameConfigValidatorTest {
                 3);
 
         // Act, Assert
-        ValidationExeption exception =
-                assertThrows(ValidationExeption.class, () -> FlameConfigValidator.validate(config));
+        ValidationExсeption exception =
+                assertThrows(ValidationExсeption.class, () -> FlameConfigValidator.validate(config));
         assertTrue(exception.getMessage().contains("Ширина должна быть положительным"));
     }
 
@@ -72,8 +72,8 @@ public class FlameConfigValidatorTest {
                 3);
 
         // Act, Assert
-        ValidationExeption exception =
-                assertThrows(ValidationExeption.class, () -> FlameConfigValidator.validate(config));
+        ValidationExсeption exception =
+                assertThrows(ValidationExсeption.class, () -> FlameConfigValidator.validate(config));
         assertTrue(exception.getMessage().contains("Слишком маленькое количество"));
     }
 
@@ -94,8 +94,8 @@ public class FlameConfigValidatorTest {
                 3);
 
         // Act, Assert
-        ValidationExeption exception =
-                assertThrows(ValidationExeption.class, () -> FlameConfigValidator.validate(config));
+        ValidationExсeption exception =
+                assertThrows(ValidationExсeption.class, () -> FlameConfigValidator.validate(config));
         assertTrue(exception.getMessage().contains("Максимально доступное"));
     }
 
@@ -116,8 +116,8 @@ public class FlameConfigValidatorTest {
                 3);
 
         // Act, Assert
-        ValidationExeption exception =
-                assertThrows(ValidationExeption.class, () -> FlameConfigValidator.validate(config));
+        ValidationExсeption exception =
+                assertThrows(ValidationExсeption.class, () -> FlameConfigValidator.validate(config));
         assertTrue(exception.getMessage().contains("Вес должен быть положительным"));
     }
 }

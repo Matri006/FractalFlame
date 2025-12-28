@@ -38,7 +38,7 @@ public class CLIUtilsTest {
 
         // Assert
         assertEquals(1, funcs.size());
-        assertEquals("linear", funcs.get(0).grtName());
+        assertEquals("linear", funcs.get(0).getName());
         assertEquals(1.0, funcs.get(0).getWeight(), 0.001);
     }
 
@@ -53,9 +53,9 @@ public class CLIUtilsTest {
 
         // Assert
         assertEquals(3, funcs.size());
-        assertEquals("linear", funcs.get(0).grtName());
-        assertEquals("swirl", funcs.get(1).grtName());
-        assertEquals("spherical", funcs.get(2).grtName());
+        assertEquals("linear", funcs.get(0).getName());
+        assertEquals("swirl", funcs.get(1).getName());
+        assertEquals("spherical", funcs.get(2).getName());
     }
 
     @Test

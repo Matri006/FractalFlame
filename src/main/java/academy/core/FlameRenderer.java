@@ -15,75 +15,17 @@ public class FlameRenderer {
 
     private final FlameConfig config;
     private static final Logger LOGGER = LoggerFactory.getLogger(FlameRenderer.class);
+    private static final double LOGARITHM_BASE = 13.0;
+    private static final double LOGARITHM_COEFFICIENT = 12.0;
+    private static final double LOGARITHM_OFFSET = 1.0;
 
     public FlameRenderer(FlameConfig config) {
         this.config = config;
     }
 
     public BufferedImage render() {
-        LOGGER.info(
-                """
-            FlameConfig:
-              size = {}x{}
-              iterations = {}
-              threads = {}
-              seed = {}
-              symmetry = {}
-              gammaCorrection = {}
-              gamma = {}
-              affineTransforms = {}
-              variations = {}
-              output = {}
-            """,
-                config.size().width(),
-                config.size().height(),
-                config.iterationCount(),
-                config.threads(),
-                config.seed(),
-                config.symmetryLevel(),
-                config.gammaCorrection(),
-                config.gamma(),
-                config.transforms().size(),
-                config.functions().stream().map(VariationFunction::grtName).toList(),
-                config.outputPath());
-        return MultiThreadRender();
-    }
-
-    private BufferedImage MultiThreadRender() {
-        int width = config.size().width();
-        int height = config.size().width();
-        int threads = config.threads();
-        int iterations = config.iterationCount();
-        int symmetry = Math.max(1, config.symmetryLevel());
-        ExecutorService pool = Executors.newFixedThreadPool(threads);
-        List<Future<Result>> results = new ArrayList<>();
-        int part = iterations / threads;
-        for (int t = 0; t < threads; t++) {
-            long seed = (long) (config.seed() + t * 1000);
-            Worker worker = new Worker(part, width, height, symmetry, seed, config.transforms(), config.functions());
-            results.add(pool.submit(worker));
-        }
-        pool.shutdown();
-        double[][] bright = new double[width][height];
-        double[][] rSum = new double[width][height];
-        double[][] gSum = new double[width][height];
-        double[][] bSum = new double[width][height];
-        int completed = 0;
-        int total = results.size();
-        try {
-            for (Future<Result> f : results) {
-                Result b = f.get();
-                mergeBuffers(bright, rSum, gSum, bSum, b);
-                completed++;
-                int percent = completed * 100 / total;
-                LOGGER.info("Прогресс: {}% ({}/{})", percent, completed, total);
-            }
-        } catch (Exception e) {
-            LOGGER.error("Рендеринг не удался из-за ошибки рабочего процесса", e);
-            throw new RuntimeException("ошибка в потоках");
-        }
-        LOGGER.info("Процесс выполнился успешно");
-        return finalizeImage(bright, rSum, gSum, bSum);
+        logConfig();
+        return renderInternal();
     }
 
     private void mergeBuffers(double[][] bright, double[][] rSum, double[][] gSum, double[][] bSum, Result r) {
@@ -108,7 +50,7 @@ public class FlameRenderer {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 double v = bright[x][y] / max;
-                v = Math.log(1 + 12 * v) / Math.log(13);
+                v = Math.log(LOGARITHM_OFFSET + LOGARITHM_COEFFICIENT * v) / Math.log(LOGARITHM_BASE);
                 if (useGamma) v = Math.pow(v, 1.0 / gamma);
                 double r = rSum[x][y];
                 double g = gSum[x][y];
@@ -126,5 +68,73 @@ public class FlameRenderer {
             }
         }
         return image;
+    }
+
+    private void logConfig() {
+        LOGGER.info(
+                """
+        FlameConfig:
+          size = {}x{}
+          iterations = {}
+          threads = {}
+          seed = {}
+          symmetry = {}
+          gammaCorrection = {}
+          gamma = {}
+          affineTransforms = {}
+          variations = {}
+          output = {}
+        """,
+                config.size().width(),
+                config.size().height(),
+                config.iterationCount(),
+                config.threads(),
+                config.seed(),
+                config.symmetryLevel(),
+                config.gammaCorrection(),
+                config.gamma(),
+                config.transforms().size(),
+                config.functions().stream().map(VariationFunction::getName).toList(),
+                config.outputPath());
+    }
+
+    private BufferedImage renderInternal() {
+        int width = config.size().width();
+        int height = config.size().height();
+        int threads = config.threads();
+        int iterations = config.iterationCount();
+        int symmetry = Math.max(1, config.symmetryLevel());
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        List<Future<Result>> results = new ArrayList<>();
+        int baseIterations = iterations / threads;
+        int extraIterations = iterations % threads;
+        for (int t = 0; t < threads; t++) {
+            int threadIterations = baseIterations + (t < extraIterations ? 1 : 0);
+            long seed = (long) (config.seed() + t * 1000);
+            Worker worker = new Worker(
+                    threadIterations, width, height, symmetry, seed, config.transforms(), config.functions());
+            results.add(pool.submit(worker));
+        }
+        pool.shutdown();
+        double[][] bright = new double[width][height];
+        double[][] rSum = new double[width][height];
+        double[][] gSum = new double[width][height];
+        double[][] bSum = new double[width][height];
+        try {
+            int completed = 0;
+            int total = results.size();
+            for (Future<Result> f : results) {
+                Result r = f.get();
+                mergeBuffers(bright, rSum, gSum, bSum, r);
+                completed++;
+                int percent = completed * 100 / total;
+                LOGGER.debug("Прогресс: {}% ({}/{})", percent, completed, total);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Рендеринг не удался из-за ошибки рабочего процесса", e);
+            throw new RuntimeException("Ошибка при обработке потоков", e);
+        }
+        LOGGER.info("Рендеринг завершен успешно");
+        return finalizeImage(bright, rSum, gSum, bSum);
     }
 }
