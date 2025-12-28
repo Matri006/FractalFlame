@@ -14,7 +14,7 @@ public class Worker implements Callable<Result> {
     private final Random random;
     private final List<AffineTransform> transforms;
     private final List<VariationFunction> functions;
-    private final double SCALE = 0.5;
+    private static final double SCALE = 0.5;
 
     public Worker(
             int iterations,
